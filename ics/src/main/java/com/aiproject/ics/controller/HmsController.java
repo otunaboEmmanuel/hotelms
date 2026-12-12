@@ -61,6 +61,9 @@ public class HmsController {
     private String findSimilarData(String question) {
         List<Document> documents =
                 vectorStore.similaritySearch(SearchRequest.builder().query(question).topK(5).build());
+        documents.forEach(doc ->
+                System.out.println(doc.getFormattedContent())
+        );
 
         return documents.stream()
                 .map(Document::getFormattedContent)

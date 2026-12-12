@@ -57,6 +57,7 @@ public class RoomOrderController {
             response.put("message", "One or more rooms do not exist");
             return ResponseEntity.badRequest().body(response);
         }
+        //we want to check the availability of the rooms using stream for each
 
         for (Room room : rooms) {
             if (room.getAvailabililty() == Availabililty.NO) {

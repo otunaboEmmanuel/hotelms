@@ -5,6 +5,9 @@ spring:
       enabled: true
   application:
     name: ics
+  sql:
+    init:
+      mode: always
   jpa:
     hibernate:
       ddl-auto: update
@@ -13,20 +16,22 @@ spring:
       hibernate:
         dialect: org.hibernate.dialect.PostgreSQLDialect
   datasource:
-    url: jdbc:postgresql://dpg-d0tdhaumcj7s73dfs630-a.oregon-postgres.render.com/hotel_ms
-    username: hotel_ms_user
-    password: fsNt3K2mZzUO3N0pUGuNBahLDrltO5zz
+    url: jdbc:postgresql://localhost:51898/ics
+    username: postgres
+    password: postgres
   ai:
     openai:
       api-key: ${MY_API_KEY}
       chat:
         options:
-          model: gpt-4
+          model: gpt-6.2-sol
+          temperature: 1
   vectorstore:
     pgvector:
-    index-type: HNSW
-    distance-type: COSINE_DISTANCE
-    dimensions: 1536
+      initialize-schema: true
+      index-type: HNSW
+      distance-type: COSINE_DISTANCE
+      dimensions: 1536
   mail:
     debug: true
     host: smtp.gmail.com

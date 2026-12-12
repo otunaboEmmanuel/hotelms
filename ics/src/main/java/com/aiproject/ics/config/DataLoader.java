@@ -28,10 +28,10 @@ public class DataLoader {
         this.vectorStore = vectorStore;
         this.jdbcClient = jdbcClient;
     }
-    @Value("classpath:/Acadia_Hotel_Brochure.pdf")
+    @Value("classpath:/acadia_hotel_prompt_injection_test.pdf")
     private Resource pdfResource;
 
-    @PostConstruct
+    /*@PostConstruct
     private void init(){
         Integer count=jdbcClient.sql(" SELECT COUNT (*) from vector_store")
                 .query(Integer.class).single();
@@ -44,8 +44,25 @@ public class DataLoader {
             PagePdfDocumentReader reader=new PagePdfDocumentReader(pdfResource,config);
             var textSplitter=new TokenTextSplitter();
             vectorStore.accept(textSplitter.apply(reader.get()));
-        }
+        }*/
+    @PostConstruct
+    private void init() {
+
+        PdfDocumentReaderConfig config =
+                PdfDocumentReaderConfig.builder()
+                        .withPagesPerDocument(1)
+                        .build();
+
+        PagePdfDocumentReader reader =
+                new PagePdfDocumentReader(pdfResource, config);
+
+        var textSplitter = new TokenTextSplitter();
+
+        vectorStore.accept(textSplitter.apply(reader.get()));
+
+        System.out.println("PDF successfully loaded into vector store");
+    }
     }
 
 
-}
+
